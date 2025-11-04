@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSJMU Student Login</title>
+  <link rel="stylesheet" href="../static/style.css">
+
+</head>
+<body>
+  <div class="container">
+    <div class="login-box">
+
+      <h2>Student Login</h2>
+
+      <!-- Login Form -->
+      <form action="{{ url_for('login') }}" method="POST">
+    <!-- Email / Enrollment -->
+    <input type="text" name="email" placeholder=" Email" required>
+
+    <!-- Password -->
+    <input type="password" name="password" placeholder="Password" required>
+
+    <!-- Show Password (optional, only frontend) -->
+    <div class="show-password">
+        <input type="checkbox" id="togglePassword">
+        <label for="togglePassword">Show Password</label>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <div class="link">
+        Don’t have an account? <a href="{{ url_for('register') }}">Register</a>
+    </div>
+</form>
+
+    </div>
+  </div>
+
+  
+</body>
+</html>
+

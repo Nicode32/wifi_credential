@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Wi-Fi Portal</title>
+    <link rel="stylesheet" href="../static/user.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2 class="logo">CSJMU</h2>
+        <ul>
+            <li><a href="#dashboard" class="active">Dashboard</a></li>
+            <li><a href="#student-info">Student Info</a></li>
+            <li><a href="#wifi-request">Request Wi-Fi</a></li>
+            <li><a href="#my-requests">My Requests</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="content">
+        <section id="dashboard">
+            <h2>📌 Dashboard</h2>
+            <p>Welcome to the CSJMU Student Wi-Fi Portal, {{ student.name }}!</p>
+        </section>
+
+        <section id="student-info">
+            <h2>🎓 Student Information</h2>
+            <p><b>Name:</b> {{ student.name }}</p>
+            <p><b>Enrollment No:</b> {{ student.roll }}</p>
+            <p><b>Course:</b> {{ student.course }}</p>
+            <p><b>Email:</b> {{ student.email }}</p>
+        </section>
+
+        <section id="wifi-request">
+            <h2>📶 Request New Wi-Fi Access</h2>
+            <form action="{{ url_for('submit_request') }}" method="POST">
+                <label>Select Wi-Fi Network:</label>
+                <select name="wifi_name" required>
+                    <option value="">-- Choose Wi-Fi --</option>
+                    <option value="Library_WiFi">Library_WiFi</option>
+                    <option value="Hostel_WiFi">Hostel_WiFi</option>
+                </select>
+
+                <label>MAC Address:</label>
+                <input type="text" name="mac_address" placeholder="AA:BB:CC:11:22:33" required>
+
+                <button type="submit">Send Request</button>
+            </form>
+        </section>
+
+        <section id="my-requests">
+            <h2>📋 My Wi-Fi Requests</h2>
+            <table>
+                <tr>
+                    <th>Requested Wi-Fi</th>
+                    <th>MAC Address</th>
+                    <th>Status</th>
+                </tr>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.wifi_name }}</td>
+                    <td>{{ req.mac_address }}</td>
+                    <td class="{{ req.status | lower }}">{{ req.status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </div>
+</body>
+</html>
