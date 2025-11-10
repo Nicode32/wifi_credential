@@ -106,3 +106,45 @@ table th, table td {
 .approved {
     color: #178d1d;
 }
+/* 🔹 Approve & Deny Buttons */
+.action-btn {
+  display: inline-block;
+  padding: 6px 14px;
+  margin: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/*  Approve Button */
+.action-approve {
+  background: linear-gradient(90deg, #00c853, #00e676);
+  box-shadow: 0 4px 10px rgba(0, 200, 83, 0.4);
+}
+
+.action-approve:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 230, 118, 0.6);
+}
+
+/*  Deny Button */
+.action-deny {
+  background: linear-gradient(90deg, #ff3d00, #ff6e40);
+  box-shadow: 0 4px 10px rgba(255, 61, 0, 0.4);
+}
+
+.action-deny:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 61, 0, 0.6);
+}
+
+/* Optional subtle glow animation */
+@keyframes pulse {
+  0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); }
+  100% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+}

@@ -41,8 +41,11 @@
                 <label>Select Wi-Fi Network:</label>
                 <select name="wifi_name" required>
                     <option value="">-- Choose Wi-Fi --</option>
-                    <option value="Library_WiFi">Library_WiFi</option>
-                    <option value="Hostel_WiFi">Hostel_WiFi</option>
+                    <option value="CSJM-LIBRARY">CSJM-LIBRARY</option>
+                    <option value="CSJMU-SECURE">CSJMU-SECURE</option>
+                     <option value="CSJM-2025">CSJM-2025</option>
+                    <option value="CSJM-SMART DISPLAY">CSJM-SMART DISPLAY</option>
+
                 </select>
 
                 <label>MAC Address:</label>
@@ -56,14 +59,12 @@
             <h2>📋 My Wi-Fi Requests</h2>
             <table>
                 <tr>
-                    <th>Requested Wi-Fi</th>
-                    <th>MAC Address</th>
-                    <th>Status</th>
+                 <th>Requested Wi-Fi</th>
+                 <th>Status</th>
                 </tr>
                 {% for req in requests %}
                 <tr>
                     <td>{{ req.wifi_name }}</td>
-                    <td>{{ req.mac_address }}</td>
                     <td class="{{ req.status | lower }}">{{ req.status }}</td>
                 </tr>
                 {% endfor %}

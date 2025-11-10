@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | CSJMU</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='user.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <div class="sidebar">
+    <h2 class="logo">CSJMU</h2>
+    <ul>
+      <li><a href="/admin" class="active">Dashboard</a></li>
+      <li><a href="/logout">Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <section id="dashboard">
+      <h2>🛠 Admin Dashboard</h2>
+      <p>Manage Wi-Fi Access Requests Below:</p>
+    </section>
+
+    <section id="requests">
+      <h2>📋 Pending Wi-Fi Requests</h2>
+
+      <table>
+        <tr>
+          <th>Student Name</th>
+          <th>Roll No</th>
+          <th>Wi-Fi</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+
+        {% for req in requests %}
+        <tr>
+          <td>{{ req.name }}</td>
+          <td>{{ req.roll }}</td>
+          <td>{{ req.wifi_name }}</td>
+          <td>{{ req.status }}</td>
+          <td>
+            {% if req.status == "Pending" %}
+              <a href="/update_request/{{ req.request_id }}/Approved" class="action-btn action-approve">Approve</a>
+              <a href="/update_request/{{ req.request_id }}/Denied" class="action-btn action-deny">Deny</a>
+
+            {% else %}
+              <span>—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+</body>
+</html>

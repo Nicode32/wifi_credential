@@ -4,40 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSJMU Student Login</title>
-  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
 </head>
 <body>
+  <h1>Secure Wi-Fi Access Credential</h1>
   <div class="container">
     <div class="login-box">
-
       <h2>Student Login</h2>
 
-      <!-- Login Form -->
       <form action="{{ url_for('login') }}" method="POST">
-    <!-- Email / Enrollment -->
-    <input type="text" name="email" placeholder=" Email" required>
+        <input type="text" name="email" placeholder="Email" required>
+        <input type="password" id="password" name="password" placeholder="Password" required>
 
-    <!-- Password -->
-    <input type="password" name="password" placeholder="Password" required>
+        <div class="show-password">
+          <input type="checkbox" id="togglePassword">
+          <label for="togglePassword">Show Password</label>
+        </div>
 
-    <!-- Show Password (optional, only frontend) -->
-    <div class="show-password">
-        <input type="checkbox" id="togglePassword">
-        <label for="togglePassword">Show Password</label>
-    </div>
+        <button type="submit">Login</button>
 
-    <button type="submit">Login</button>
+        <div class="link">
+          Don’t have an account? <a href="{{ url_for('register') }}">Register</a>
+        </div>
 
-    <div class="link">
-        Don’t have an account? <a href="{{ url_for('register') }}">Register</a>
-    </div>
-</form>
-
+        <div class="link">
+          <a href="{{ url_for('admin_login') }}">Login as Admin</a>
+        </div>
+      </form>
     </div>
   </div>
 
-  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordField = document.getElementById("password");
+      togglePassword.addEventListener("change", function () {
+        passwordField.type = this.checked ? "text" : "password";
+      });
+    });
+  </script>
 </body>
 </html>
-
